@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Developer - Health SymptomSense</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom colors for a more cohesive look, mimicking some material design elements */
+        :root {
+            --primary-blue: #3b82f6; /* Tailwind blue-500 */
+            --primary-blue-dark: #2563eb; /* Tailwind blue-600 */
+            --text-gray-900: #1a202c; /* Tailwind gray-900 */
+            --text-gray-700: #4a5568; /* Tailwind gray-700 */
+            --bg-light-gray: #f8fafc; /* Tailwind gray-50 */
+        }
+        .bg-primary-blue { background-color: var(--primary-blue); }
+        .text-primary-blue { color: var(--primary-blue); }
+        .hover\:bg-primary-blue-dark:hover { background-color: var(--primary-blue-dark); }
+        .text-gray-900 { color: var(--text-gray-900); }
+        .text-gray-700 { color: var(--text-gray-700); }
+        .bg-light-gray { background-color: var(--bg-light-gray); }
+
+        /* Subtle animations */
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-light-gray text-gray-900 leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <a href="/" class="flex items-center space-x-2 text-xl font-bold text-primary-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v2.25M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Health SymptomSense</span>
+            </a>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="/" class="text-gray-700 hover:text-primary-blue font-medium transition-colors duration-300">Home</a></li>
+                    <li><a href="/about" class="text-gray-700 hover:text-primary-blue font-medium transition-colors duration-300">About Us</a></li>
+                    <li><a href="/developer" class="text-primary-blue font-medium transition-colors duration-300">About Developer</a></li>
+                    <li><a href="/contact" class="text-gray-700 hover:text-primary-blue font-medium transition-colors duration-300">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-12 sm:py-16 lg:py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Hero Section for Developer -->
+            <section class="text-center mb-12 lg:mb-16 animate-fade-in">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-4">
+                    Meet the <span class="text-primary-blue">Developer</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto">
+                    Hello, I'm Om, a passionate student dedicated to leveraging technology for a healthier world.
+                </p>
+            </section>
+
+            <!-- My Expertise Section -->
+            <section class="bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 mb-8 animate-slide-up" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-primary-blue mr-3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+                    </svg>
+                    My Expertise
+                </h2>
+                <p class="text-gray-700 text-base sm:text-lg mb-4">
+                    With a strong academic background in computer science and a deep fascination for Artificial Intelligence (AI) and Machine Learning (ML), I embarked on a journey that has taken me across various innovative projects. My focus has always been on developing intelligent systems that can solve real-world problems.
+                </p>
+                <p class="text-gray-700 text-base sm:text-lg">
+                    I have gained hands-on experience in areas such as predictive modeling, natural language processing, and data visualization. My work involves designing robust algorithms, implementing scalable solutions, and ensuring that technology serves human needs effectively and intuitively.
+                </p>
+            </section>
+
+            <!-- A Commitment to Excellence Section -->
+            <section class="bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 mb-8 animate-slide-up" style="animation-delay: 0.4s;">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-primary-blue mr-3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9.75 9.75m0 0l-.003-.249a6.002 6.002 0 00-2.414 2.413M6.75 19.5h10.5a2.25 2.25 0 002.25-2.25v-10.5a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 4.5v10.5a2.25 2.25 0 002.25 2.25zm.75-10.5h.008v.008H7.5v-.008zm2.25 0h.008v.008H9.75v-.008z" />
+                    </svg>
+                    A Commitment to Excellence
+                </h2>
+                <p class="text-gray-700 text-base sm:text-lg">
+                    My work is driven by a commitment to excellence and a belief that technology should be accessible and beneficial to everyone. Whether it's developing predictive models, creating intelligent algorithms, or designing user-friendly interfaces, I strive for solutions that are both cutting-edge and user-centric. I am constantly learning and adapting to new technologies to deliver the best possible outcomes.
+                </p>
+            </section>
+
+            <!-- Passion for Health Tech Section -->
+            <section class="bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 mb-8 animate-slide-up" style="animation-delay: 0.6s;">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-primary-blue mr-3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                    Passion for Health Tech
+                </h2>
+                <p class="text-gray-700 text-base sm:text-lg">
+                    The development of Health SymptomSense represents a convergence of my passion for AI and my dedication to improving healthcare accessibility. I firmly believe that AI has the potential to transform the way we approach healthcare, making it more personalized, proactive, and informative for everyone. This platform is a testament to that vision, aiming to empower individuals with actionable health insights.
+                </p>
+            </section>
+
+            <!-- Building Health SymptomSense Section -->
+            <section class="bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 mb-8 animate-slide-up" style="animation-delay: 0.8s;">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7 text-primary-blue mr-3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12m0 0l2.25 2.25M16.5 12l2.25-2.25M16.5 12L14.25 14.25m-4.5-4.5L7.5 7.5m0 0L5.25 5.25M7.5 7.5L5.25 9.75m0 0L7.5 12m-2.25-2.25L7.5 7.5m0 0L5.25 5.25M7.5 7.5L5.25 9.75m0 0L7.5 12m-2.25-2.25L7.5 7.5m0 0L5.25 5.25M7.5 7.5L5.25 9.75m0 0L7.5 12" />
+                    </svg>
+                    Building Health SymptomSense
+                </h2>
+                <p class="text-gray-700 text-base sm:text-lg mb-4">
+                    The creation of Health SymptomSense was a challenging yet incredibly rewarding experience. It began with extensive research into medical datasets and symptom-disease relationships. The core of the platform is a machine learning model, meticulously trained and fine-tuned to provide accurate predictions based on user-reported symptoms.
+                </p>
+                <p class="text-gray-700 text-base sm:text-lg mb-4">
+                    Key aspects of the development process included:
+                </p>
+                <ul class="list-disc list-inside text-gray-700 text-base sm:text-lg space-y-2 mb-4">
+                    <li>**Data Collection & Preprocessing:** Sourcing and cleaning vast amounts of medical data to ensure the model's reliability.</li>
+                    <li>**Model Selection & Training:** Experimenting with various machine learning algorithms to find the most effective one for symptom prediction.</li>
+                    <li>**Backend Development:** Building a robust and scalable backend to handle data processing and API requests.</li>
+                    <li>**Frontend Design & Implementation:** Crafting an intuitive and user-friendly interface using modern web technologies to make symptom input and information retrieval seamless.</li>
+                    <li>**Information Curation:** Compiling comprehensive and easy-to-understand information on various diseases, including precautions, medications, dietary advice, and workout tips.</li>
+                    <li>**Continuous Improvement:** Designing the system to allow for future updates and enhancements, ensuring the platform remains current and accurate.</li>
+                </ul>
+                <p class="text-gray-700 text-base sm:text-lg">
+                    Every line of code and every design decision was made with the end-user in mind, striving to create a tool that is both powerful and approachable for anyone seeking health information.
+                </p>
+            </section>
+
+            <!-- Call to Action / Closing -->
+            <section class="bg-primary-blue text-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 text-center animate-fade-in" style="animation-delay: 1s;">
+                <h2 class="text-2xl sm:text-3xl font-bold mb-4">Join Me on this Journey</h2>
+                <p class="text-lg sm:text-xl mb-6">
+                    I invite you to explore Health SymptomSense and experience firsthand the fusion of AI and healthcare. Together, we can empower individuals with knowledge, promote well-being, and contribute to a brighter and healthier future.
+                </p>
+                <button class="mt-8 bg-white text-primary-blue font-semibold py-3 px-8 rounded-full shadow-md hover:bg-gray-100 transition-colors duration-300 transform hover:scale-105">
+                    Discover Health SymptomSense
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-gray-300 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Health SymptomSense. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

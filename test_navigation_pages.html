@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - Pages</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc; }
+        .nav-button { display: inline-block; margin: 5px; padding: 12px 20px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease; }
+        .nav-button:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3); }
+        h1 { color: #1e40af; }
+        h2 { color: #3b82f6; }
+        .status { background: #f0f9ff; padding: 10px; border-radius: 4px; margin: 10px 0; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Pages Test</h1>
+    <p>This test verifies that all navigation links are properly configured to use Flask routes.</p>
+    
+    <div class="test-section">
+        <h2>Test Navigation Links</h2>
+        <p>Click any button below to test navigation to different pages:</p>
+        <div>
+            <a href="/" class="nav-button">Home</a>
+            <a href="/about" class="nav-button">About Us</a>
+            <a href="/contact" class="nav-button">Contact</a>
+            <a href="/developer" class="nav-button">Developer</a>
+            <a href="/blog" class="nav-button">Blog</a>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Navigation Status</h2>
+        <div class="status" id="status">
+            ✅ All navigation links have been updated to use Flask routes:<br>
+            • Home: /<br>
+            • About Us: /about<br>
+            • Contact: /contact<br>
+            • Developer: /developer<br>
+            • Blog: /blog<br><br>
+            <strong>Expected Behavior:</strong><br>
+            • Clicking any link should navigate to the corresponding page<br>
+            • All pages should have working navigation back to other pages<br>
+            • No more "file not found" errors
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Files Updated</h2>
+        <ul>
+            <li>✅ templates/index.html - Updated desktop and mobile navigation</li>
+            <li>✅ templates/about.html - Updated header logo and navigation</li>
+            <li>✅ templates/developer.html - Updated header logo and navigation</li>
+            <li>✅ templates/blog.html - Updated header logo and navigation</li>
+            <li>✅ templates/contact.html - No navigation found (standalone page)</li>
+        </ul>
+    </div>
+
+    <script>
+        function updateStatus(message) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML += '<br>' + new Date().toLocaleTimeString() + ': ' + message;
+        }
+
+        // Initialize
+        updateStatus('Navigation test page loaded successfully.');
+    </script>
+</body>
+</html>

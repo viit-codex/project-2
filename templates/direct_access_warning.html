@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health SymptomSense - Instructions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .success-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .code {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        h1 { color: #dc3545; }
+        h2 { color: #28a745; }
+        .step { margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>⚠️ IMPORTANT: Wrong Way to Access the Application!</h1>
+    
+    <div class="warning-box">
+        <h2>❌ You opened the HTML file directly!</h2>
+        <p>This HTML file uses Flask template syntax and cannot work when opened directly in your browser.</p>
+        <p>This is why you're getting "file not found" errors when trying to predict diseases.</p>
+    </div>
+
+    <div class="success-box">
+        <h2>✅ Correct Way to Access the Application:</h2>
+        
+        <div class="step">
+            <h3>Option 1: Easy Startup (Recommended)</h3>
+            <p>Double-click one of these files in your project folder:</p>
+            <div class="code">start_app.bat</div>
+            <p>or</p>
+            <div class="code">start_app.ps1</div>
+            <p>This will automatically start the Flask server and open your browser to the correct URL.</p>
+        </div>
+
+        <div class="step">
+            <h3>Option 2: Manual Startup</h3>
+            <p>1. Open Command Prompt or PowerShell in the project directory</p>
+            <p>2. Run this command:</p>
+            <div class="code">python main.py</div>
+            <p>3. Open your browser and go to:</p>
+            <div class="code">http://localhost:5000</div>
+        </div>
+    </div>
+
+    <h2>🔧 Why This Happens:</h2>
+    <ul>
+        <li>The HTML file contains special Flask template code (like <code>{{ predicted_disease }}</code>)</li>
+        <li>This code only works when processed by the Flask server</li>
+        <li>When you open the HTML directly, the browser can't process this code</li>
+        <li>Form submissions try to find files instead of Flask routes</li>
+    </ul>
+
+    <h2>📱 Quick Fix:</h2>
+    <p>Close this tab and follow the correct steps above. The application will work perfectly when accessed through Flask!</p>
+
+    <div class="success-box">
+        <h2>🎉 Once Running Correctly:</h2>
+        <p>You'll be able to:</p>
+        <ul>
+            <li>Enter symptoms and get disease predictions</li>
+            <li>View detailed descriptions, precautions, and medications</li>
+            <li>Get workout and diet recommendations</li>
+            <li>Use voice input for symptoms</li>
+        </ul>
+    </div>
+
+    <p><strong>Need help?</strong> Check the README.md file for detailed instructions!</p>
+</body>
+</html>

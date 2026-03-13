@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - Fixed Version</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .section { 
+            margin: 100px 0; 
+            padding: 30px; 
+            border: 2px solid #3b82f6; 
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .nav-button { 
+            display: inline-block; 
+            margin: 5px; 
+            padding: 12px 20px; 
+            background: #3b82f6; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover { 
+            background: #2563eb; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+        }
+        .nav-container {
+            position: sticky;
+            top: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            z-index: 100;
+        }
+        h1 { color: #1e40af; }
+        h2 { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <h1>Navigation Test - Fixed Version</h1>
+        <p>Click any button below to test smooth scrolling:</p>
+        <div>
+            <button onclick="scrollToSection('disease-section')" class="nav-button">Disease</button>
+            <button onclick="scrollToSection('description-section')" class="nav-button">Description</button>
+            <button onclick="scrollToSection('precautions-section')" class="nav-button">Precautions</button>
+            <button onclick="scrollToSection('medications-section')" class="nav-button">Medications</button>
+            <button onclick="scrollToSection('diet-section')" class="nav-button">Diet</button>
+            <button onclick="scrollToSection('lifestyle-section')" class="nav-button">Lifestyle</button>
+        </div>
+    </div>
+    
+    <div id="disease-section" class="section">
+        <h2>Disease Section</h2>
+        <p>This is the disease section. It should be highlighted when you click the "Disease" button above.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    
+    <div id="description-section" class="section">
+        <h2>Description Section</h2>
+        <p>This is the description section. It should be highlighted when you click the "Description" button above.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </div>
+    
+    <div id="precautions-section" class="section">
+        <h2>Precautions Section</h2>
+        <p>This is the precautions section. It should be highlighted when you click the "Precautions" button above.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+    
+    <div id="medications-section" class="section">
+        <h2>Medications Section</h2>
+        <p>This is the medications section. It should be highlighted when you click the "Medications" button above.</p>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+    
+    <div id="diet-section" class="section">
+        <h2>Diet Section</h2>
+        <p>This is the diet section. It should be highlighted when you click the "Diet" button above.</p>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+    </div>
+    
+    <div id="lifestyle-section" class="section">
+        <h2>Lifestyle Section</h2>
+        <p>This is the lifestyle section. It should be highlighted when you click the "Lifestyle" button above.</p>
+        <p>Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt.</p>
+    </div>
+
+    <script>
+        function scrollToSection(sectionId) {
+            console.log('Attempting to scroll to:', sectionId);
+            
+            // Wait a bit for the page to be fully rendered
+            setTimeout(() => {
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    console.log('Target section found:', targetSection);
+                    
+                    // Get the current scroll position
+                    const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    // Calculate the target position
+                    const targetRect = targetSection.getBoundingClientRect();
+                    const targetPosition = currentScrollY + targetRect.top - 80; // 80px offset from top
+                    
+                    console.log('Current scroll position:', currentScrollY);
+                    console.log('Target position:', targetPosition);
+                    console.log('Target rect:', targetRect);
+                    
+                    // Smooth scroll to the target position
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Add visual feedback by briefly highlighting the section
+                    targetSection.style.transition = 'box-shadow 0.3s ease';
+                    targetSection.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.3)';
+                    
+                    setTimeout(() => {
+                        targetSection.style.boxShadow = '';
+                    }, 1000);
+                } else {
+                    console.error('Target section not found:', sectionId);
+                    // Try to find all sections for debugging
+                    const allSections = document.querySelectorAll('[id$="-section"]');
+                    console.log('Available sections:', Array.from(allSections).map(s => s.id));
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

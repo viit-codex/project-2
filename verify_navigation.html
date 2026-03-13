@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Verification Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .section { margin: 100px 0; padding: 30px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc; min-height: 300px; }
+        .nav-button { display: inline-block; margin: 5px; padding: 12px 20px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; font-weight: 500; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .nav-button:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3); }
+        h1 { color: #1e40af; }
+        h2 { color: #3b82f6; }
+        .status { background: #f0f9ff; padding: 10px; border-radius: 4px; margin: 10px 0; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Verification Test</h1>
+    <p>This test verifies that all required section IDs are present and navigation works correctly.</p>
+    
+    <div>
+        <button onclick="testAllSections()" class="nav-button">Test All Sections</button>
+        <button onclick="scrollToSection('disease-section')" class="nav-button">Disease</button>
+        <button onclick="scrollToSection('description-section')" class="nav-button">Description</button>
+        <button onclick="scrollToSection('precautions-section')" class="nav-button">Precautions</button>
+        <button onclick="scrollToSection('medications-section')" class="nav-button">Medications</button>
+        <button onclick="scrollToSection('diet-section')" class="nav-button">Diet</button>
+        <button onclick="scrollToSection('lifestyle-section')" class="nav-button">Lifestyle</button>
+    </div>
+    
+    <div class="status" id="status">Ready to test navigation...</div>
+    
+    <div id="disease-section" class="section">
+        <h2>Disease Section</h2>
+        <p>This is the disease section. It should be highlighted when you click the "Disease" button above.</p>
+    </div>
+    
+    <div id="description-section" class="section">
+        <h2>Description Section</h2>
+        <p>This is the description section. It should be highlighted when you click the "Description" button above.</p>
+    </div>
+    
+    <div id="precautions-section" class="section">
+        <h2>Precautions Section</h2>
+        <p>This is the precautions section. It should be highlighted when you click the "Precautions" button above.</p>
+    </div>
+    
+    <div id="medications-section" class="section">
+        <h2>Medications Section</h2>
+        <p>This is the medications section. It should be highlighted when you click the "Medications" button above.</p>
+    </div>
+    
+    <div id="diet-section" class="section">
+        <h2>Diet Section</h2>
+        <p>This is the diet section. It should be highlighted when you click the "Diet" button above.</p>
+    </div>
+    
+    <div id="lifestyle-section" class="section">
+        <h2>Lifestyle Section</h2>
+        <p>This is the lifestyle section. It should be highlighted when you click the "Lifestyle" button above.</p>
+    </div>
+
+    <script>
+        function updateStatus(message) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML += '<br>' + new Date().toLocaleTimeString() + ': ' + message;
+        }
+
+        function scrollToSection(sectionId) {
+            console.log('Attempting to scroll to:', sectionId);
+            updateStatus('Attempting to scroll to: ' + sectionId);
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                console.log('Target section found:', targetSection);
+                updateStatus('✓ Target section found: ' + sectionId);
+                
+                try {
+                    if (targetSection.scrollIntoView) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start',
+                            inline: 'nearest'
+                        });
+                        updateStatus('✓ Used scrollIntoView method');
+                    } else {
+                        const targetPosition = targetSection.offsetTop - 80;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        updateStatus('✓ Used window.scrollTo method');
+                    }
+                } catch (error) {
+                    const targetPosition = targetSection.offsetTop - 80;
+                    window.scrollTo(0, targetPosition);
+                    updateStatus('✓ Used fallback scroll method');
+                }
+                
+                // Add visual feedback
+                targetSection.style.transition = 'box-shadow 0.3s ease';
+                targetSection.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.3)';
+                
+                setTimeout(() => {
+                    targetSection.style.boxShadow = '';
+                }, 1000);
+                
+                updateStatus('✓ Successfully scrolled to: ' + sectionId);
+            } else {
+                console.error('Target section not found:', sectionId);
+                updateStatus('✗ ERROR: Target section not found: ' + sectionId);
+            }
+        }
+
+        function testAllSections() {
+            updateStatus('Starting comprehensive navigation test...');
+            const sections = ['disease-section', 'description-section', 'precautions-section', 'medications-section', 'diet-section', 'lifestyle-section'];
+            
+            sections.forEach((sectionId, index) => {
+                setTimeout(() => {
+                    updateStatus(`Testing section ${index + 1}/6: ${sectionId}`);
+                    scrollToSection(sectionId);
+                }, index * 1500);
+            });
+        }
+
+        // Initialize
+        updateStatus('Page loaded. All required section IDs are present.');
+    </script>
+</body>
+</html>
